@@ -30,8 +30,11 @@ export function ReservationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 rounded-lg border p-4 dark:border-zinc-800">
-      <h2 className="font-bold">Reserva por E-mail</h2>
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+    >
+      <h2 className="font-bold text-slate-900 dark:text-slate-100">Reserva por E-mail</h2>
       <input
         type="text"
         value={email}
@@ -41,11 +44,13 @@ export function ReservationForm() {
           setOk(false);
         }}
         placeholder="seu@email.com"
-        className="w-full rounded border p-2 text-sm focus:outline-none focus:ring-2 dark:border-zinc-700 dark:bg-zinc-900"
+        className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-800"
       />
-      {error && <p className="text-xs text-red-500">{error}</p>}
-      {ok && <p className="text-xs text-green-600">Reserva confirmada!</p>}
-      <Button type="submit" className="w-full">Reservar</Button>
+      {error && <p className="text-xs font-medium text-rose-500">{error}</p>}
+      {ok && <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">Reserva confirmada!</p>}
+      <Button type="submit" className="w-full cursor-pointer">
+        Reservar
+      </Button>
     </form>
   );
 }
