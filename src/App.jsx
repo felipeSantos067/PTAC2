@@ -1,122 +1,56 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { books, genres } from "./data/books";
+import { eventBus } from "./lib/eventBus";
+import { Header } from "./components/Header";
+import { FilterBar } from "./components/FilterBar";
+import { BookGrid } from "./components/BookGrid";
+import { LoanPanel } from "./components/LoanPanel";
+import { ReservationForm } from "./components/ReservationForm";
+import { ActivityPanel } from "./components/ActivityPanel";
+import { Footer } from "./components/Footer";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [genre, setGenre] = useState("Todos");
+  const [loans, setLoans] = useState([]);
+  const [dark, setDark] = useState(false);
+
+  const visibleBooks = genre === "Todos" ? books : books.filter((b) => b.genre === genre);
+  const loanedIds = loans.map((b) => b.id);
+
+  function handleLoan(book) {
+    if (!book.available) return;
+    setLoans((prev) => {
+      if (prev.some((b) => b.id === book.id)) return prev;
+      eventBus.emit(`Emprestado: ${book.title}`);
+      return [...prev, book];
+    });
+  }
+
+  function handleReturn(book) {
+    setLoans((prev) => prev.filter((b) => b.id !== book.id));
+    eventBus.emit(`Devolvido: ${book.title}`);
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className={dark ? "dark" : ""}>
+      <div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+        <Header count={loans.length} dark={dark} onToggleDark={() => setDark((d) => !d)} />
 
-      <div className="ticks"></div>
+        <main className="mx-auto grid max-w-5xl grid-cols-1 gap-6 p-4 md:grid-cols-3">
+          <div className="space-y-4 md:col-span-2">
+            <FilterBar genres={genres} selected={genre} onSelect={setGenre} />
+            <BookGrid books={visibleBooks} loanedIds={loanedIds} onLoan={handleLoan} />
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <aside className="space-y-4">
+            <LoanPanel loans={loans} onReturn={handleReturn} />
+            <ReservationForm />
+            <ActivityPanel />
+          </aside>
+        </main>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <Footer />
+      </div>
+    </div>
+  );
 }
-
-export default App
