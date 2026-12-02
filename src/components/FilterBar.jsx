@@ -1,6 +1,6 @@
 export function FilterBar({ genres, selected, onSelect }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5">
       {genres.map((genre) => {
         const active = selected === genre;
         return (
@@ -9,10 +9,10 @@ export function FilterBar({ genres, selected, onSelect }) {
             type="button"
             aria-pressed={active}
             onClick={() => onSelect(genre)}
-            className={`cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+            className={`cursor-pointer rounded border px-3 py-1 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
               active
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                ? "border-emerald-600 bg-emerald-600 text-white"
+                : "border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
             }`}
           >
             {genre}

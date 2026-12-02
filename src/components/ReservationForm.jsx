@@ -19,22 +19,24 @@ export function ReservationForm() {
     const at = clean.indexOf("@");
     const dot = clean.indexOf(".", at);
     if (at <= 0 || dot <= at + 1 || dot === clean.length - 1) {
-      setError("E-mail inválido.");
+      setError("Coloque um e-mail válido.");
       return;
     }
 
     setError("");
     setOk(true);
     setEmail("");
-    eventBus.emit(`Reserva registrada para ${clean}`);
+    eventBus.emit(`Reserva pedida por ${clean}`);
   }
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+      className="space-y-2.5 rounded border border-neutral-300 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-900"
     >
-      <h2 className="font-bold text-slate-900 dark:text-slate-100">Reserva por E-mail</h2>
+      <h2 className="border-b border-neutral-200 pb-1.5 font-bold dark:border-neutral-800">
+        Reservar por E-mail
+      </h2>
       <input
         type="text"
         value={email}
@@ -43,11 +45,11 @@ export function ReservationForm() {
           setError("");
           setOk(false);
         }}
-        placeholder="seu@email.com"
-        className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-800"
+        placeholder="seu.email@exemplo.com"
+        className="w-full rounded border border-neutral-300 px-3 py-1.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-neutral-700 dark:bg-neutral-800"
       />
-      {error && <p className="text-xs font-medium text-rose-500">{error}</p>}
-      {ok && <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">Reserva confirmada!</p>}
+      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {ok && <p className="text-xs text-emerald-600 dark:text-emerald-400">Reserva feita com sucesso!</p>}
       <Button type="submit" className="w-full cursor-pointer">
         Reservar
       </Button>

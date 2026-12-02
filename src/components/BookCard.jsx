@@ -12,46 +12,40 @@ export function BookCard({ book, loaned, onLoan }) {
     const res = await checkAvailability(book);
     setStatus(res);
     setLoading(false);
-    eventBus.emit(`Consulta "${title}": ${res}`);
+    eventBus.emit(`Consultou "${title}": ${res}`);
   }
 
   return (
-    <div className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+    <div className="group flex flex-col justify-between rounded border border-neutral-300 bg-white p-3.5 hover:shadow-md dark:border-neutral-700 dark:bg-neutral-900">
       <div>
-        <div className="mb-3 flex h-24 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-50 to-slate-100 transition-transform group-hover:scale-[1.03] dark:from-indigo-950 dark:to-slate-800">
-          <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+        <div className="mb-3 flex h-24 items-center justify-center rounded border border-neutral-200 bg-neutral-100 transition-transform group-hover:scale-105 dark:border-neutral-800 dark:bg-neutral-800">
+          <span className="text-xs font-bold uppercase text-neutral-600 dark:text-neutral-300">
             {genre}
           </span>
         </div>
 
-        <div className="mb-1.5 flex items-center justify-between">
-          <span
-            className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-              available
-                ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-                : "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
-            }`}
-          >
+        <div className="mb-1 flex items-center justify-between text-xs">
+          <span className={available ? "font-semibold text-emerald-600 dark:text-emerald-400" : "font-semibold text-red-600 dark:text-red-400"}>
             {available ? "Disponível" : "Indisponível"}
           </span>
-          <span className="text-xs text-slate-400">{pages} págs.</span>
+          <span className="text-neutral-500">{pages} págs.</span>
         </div>
 
-        <h3 className="font-bold text-slate-900 dark:text-slate-100">{title}</h3>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{author}</p>
+        <h3 className="font-bold text-neutral-900 dark:text-neutral-100">{title}</h3>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">{author}</p>
 
         {status && (
-          <p className="mt-2 rounded bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+          <p className="mt-2 rounded border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
             {status}
           </p>
         )}
       </div>
 
-      <div className="mt-4 flex flex-col gap-2">
+      <div className="mt-4 flex flex-col gap-1.5">
         <Button
           disabled={!available || loaned}
           onClick={() => onLoan(book)}
-          className="w-full cursor-pointer bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-600"
+          className="w-full cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-2 focus:ring-emerald-500 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500"
         >
           {!available ? "Indisponível" : loaned ? "Emprestado" : "Emprestar"}
         </Button>
@@ -63,7 +57,7 @@ export function BookCard({ book, loaned, onLoan }) {
           onClick={handleCheck}
           className="w-full cursor-pointer text-xs"
         >
-          {loading ? "Consultando..." : "Verificar disponibilidade"}
+          {loading ? "Consultando..." : "Ver se tem na estante"}
         </Button>
       </div>
     </div>

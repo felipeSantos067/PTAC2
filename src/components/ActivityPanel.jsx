@@ -12,17 +12,16 @@ export function ActivityPanel() {
   }, []);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <h2 className="mb-2 font-bold text-slate-900 dark:text-slate-100">Atividade</h2>
+    <div className="rounded border border-neutral-300 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-900">
+      <h2 className="mb-2 border-b border-neutral-200 pb-1.5 font-bold dark:border-neutral-800">
+        Registro de Ações
+      </h2>
       {logs.length === 0 ? (
-        <p className="text-sm text-slate-500 dark:text-slate-400">Sem atividades recentes.</p>
+        <p className="text-sm text-neutral-500 dark:text-neutral-400">Nenhuma atividade ainda.</p>
       ) : (
-        <ul className="space-y-1.5 text-xs">
+        <ul className="space-y-1 text-xs text-neutral-700 dark:text-neutral-300">
           {logs.map((log) => (
-            <li
-              key={log.id}
-              className="rounded-md bg-slate-50 px-2.5 py-1.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-            >
+            <li key={log.id} className="rounded bg-neutral-100 px-2 py-1 dark:bg-neutral-800">
               {log.text}
             </li>
           ))}

@@ -19,11 +19,10 @@ export default function App() {
 
   function handleLoan(book) {
     if (!book.available) return;
-    setLoans((prev) => {
-      if (prev.some((b) => b.id === book.id)) return prev;
-      eventBus.emit(`Emprestado: ${book.title}`);
-      return [...prev, book];
-    });
+    if (loans.some((b) => b.id === book.id)) return;
+
+    setLoans((prev) => [...prev, book]);
+    eventBus.emit(`Emprestado: ${book.title}`);
   }
 
   function handleReturn(book) {
@@ -33,10 +32,10 @@ export default function App() {
 
   return (
     <div className={dark ? "dark" : ""}>
-      <div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <div className="min-h-screen bg-gray-50 text-gray-900 transition-colors dark:bg-zinc-950 dark:text-zinc-100">
         <Header count={loans.length} dark={dark} onToggleDark={() => setDark((d) => !d)} />
 
-        <main className="mx-auto grid max-w-5xl grid-cols-1 gap-6 p-4 md:grid-cols-3">
+        <main className="mx-auto grid max-w-5xl grid-cols-1 gap-6 px-4 py-6 md:grid-cols-3">
           <div className="space-y-4 md:col-span-2">
             <FilterBar genres={genres} selected={genre} onSelect={setGenre} />
             <BookGrid books={visibleBooks} loanedIds={loanedIds} onLoan={handleLoan} />
